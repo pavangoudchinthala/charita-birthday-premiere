@@ -2475,7 +2475,7 @@ HTML_APP = f"""
     </div>
     <p class="italic-caption" id="photo-caption">A wonderful day for a great smile ✨</p>
     <h1 class="hero-name">Happy Birthday<br>Charita!</h1>
-    <button class="btn-rose" id="open-wish-btn">Open Your Birthday Wish 💌</button>
+    <button class="btn-rose" id="open-wish-btn">Open Your Birthday Wish ✉️</button>
     <button class="replay-link" id="replay-btn">Replay Entrance &amp; Blow Candles 🕯️</button>
 </div>
 
