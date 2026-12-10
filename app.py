@@ -4188,21 +4188,6 @@ HTML_APP = f"""
     return candidates;
     }}
 
-    // Direct GitHub raw stream (works reliably inside Streamlit Cloud iframes)
-    candidates.push(`https://raw.githubusercontent.com/pavangoudchinthala/charita-birthday-premiere/main/static/${{filename}}`);
-
-    // Streamlit static serving fallback
-    try {{
-        const pOrigin = window.parent.location.origin;
-        if (pOrigin && pOrigin !== 'null') {{
-            candidates.push(`${{pOrigin}}/app/static/${{filename}}`);
-        }}
-    }} catch (e) {{}}
-    candidates.push(`/app/static/${{filename}}`);
-
-    return candidates;
-    }}
-
     function loadNextVideoCandidate() {{
         if (currentCandidateIdx >= videoUrlCandidates.length) {{
             videoErrorText.textContent = "Video could not be decoded. Ensure static/page5_laptop.mp4 is saved in H.264 MP4 format.";
