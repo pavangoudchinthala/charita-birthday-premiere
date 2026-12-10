@@ -4175,18 +4175,16 @@ HTML_APP = f"""
         candidates.push(`http://127.0.0.1:${{LOCAL_MEDIA_PORT}}/static/${{filename}}`);
     }}
 
-    // GitHub Pages CDN (serves true video/mp4 with HTTP byte-range streaming)
     candidates.push(`https://pavangoudchinthala.github.io/charita-birthday-premiere/static/${{filename}}`);
 
-    // Streamlit static serving fallback
     try {{
         const pOrigin = window.parent.location.origin;
         if (pOrigin && pOrigin !== 'null') {{
             candidates.push(`${{pOrigin}}/app/static/${{filename}}`);
         }}
     }} catch (e) {{}}
-    candidates.push(`/app/static/${{filename}}`);
 
+    candidates.push(`/app/static/${{filename}}`);
     return candidates;
     }}
 
