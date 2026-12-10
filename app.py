@@ -4166,24 +4166,28 @@ HTML_APP = f"""
     }}
 
     function buildVideoCandidates() {{
-        const isMobile = window.innerWidth <= 768;
-        const filename = isMobile ? 'page5_mobile.mp4' : 'page5_laptop.mp4';
-        const candidates = [];
+    const isMobile = window.innerWidth <= 768;
+    const filename = isMobile ? 'page5_mobile.mp4' : 'page5_laptop.mp4';
+    const candidates = [];
 
-        if (LOCAL_MEDIA_PORT) {{
-            candidates.push(`http://127.0.0.1:${{LOCAL_MEDIA_PORT}}/static/${{filename}}`);
-            candidates.push(`http://127.0.0.1:${{LOCAL_MEDIA_PORT}}/${{filename}}`);
+    const isLocalhost = window.location.hostname === 'localhost' || window.location.hostname === '127.0.0.1';
+    if (isLocalhost && LOCAL_MEDIA_PORT) {{
+        candidates.push(`http://127.0.0.1:${{LOCAL_MEDIA_PORT}}/static/${{filename}}`);
+    }}
+
+    // Direct GitHub raw stream (works reliably inside Streamlit Cloud iframes)
+    candidates.push(`https://raw.githubusercontent.com/pavangoudchinthala/charita-birthday-premiere/main/static/${{filename}}`);
+
+    // Streamlit static serving fallback
+    try {{
+        const pOrigin = window.parent.location.origin;
+        if (pOrigin && pOrigin !== 'null') {{
+            candidates.push(`${{pOrigin}}/app/static/${{filename}}`);
         }}
+    }} catch (e) {{}}
+    candidates.push(`/app/static/${{filename}}`);
 
-        try {{
-            const pOrigin = window.parent.location.origin;
-            if (pOrigin && pOrigin !== 'null') {{
-                candidates.push(`${{pOrigin}}/app/static/${{filename}}`);
-            }}
-        }} catch (e) {{}}
-
-        candidates.push(`/app/static/${{filename}}`);
-        return candidates;
+    return candidates;
     }}
 
     function loadNextVideoCandidate() {{
